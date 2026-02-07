@@ -1,0 +1,180 @@
+:root{
+  --menu-start:#4a7fd4;
+  --menu-mid:#7aa8f2;
+  --menu-light:#a1c4ff;
+  --frame-bg:#fff9d6;
+  --text:#333;
+}
+
+/* BODY */
+body{
+  margin:0;
+  font-family:'Nunito', sans-serif;
+  background:var(--frame-bg);
+}
+
+/* HEADER */
+header{
+  height:120px;
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  background: linear-gradient(90deg,var(--menu-mid),#ffd966);
+  color:#fff;
+  font-weight:bold;
+  font-size:26px;
+  border-bottom-left-radius:25px;
+  border-bottom-right-radius:25px;
+  gap:15px;
+}
+header img{
+  height:80px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.header-text{
+  display:flex;
+  flex-direction:column;
+}
+.header-text span{
+  font-size:12px;
+  font-style:italic;
+  font-weight:normal;
+  color:#fff;
+}
+
+/* APP LAYOUT */
+.app{
+  display:flex;
+  height:calc(100vh - 120px);
+  padding:10px;
+}
+
+/* OUTER FRAME */
+.frame{
+  display:flex;
+  flex:1;
+  background:var(--frame-bg);
+  border-radius:30px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  overflow:hidden;
+}
+
+/* LEFT MENU */
+.menu{
+  width:32%;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:12px;
+  overflow-y:auto;
+}
+
+/* MENU CARDS */
+.menu-card{
+  border-radius:20px;
+  padding:14px;
+  font-size:16px;
+  cursor:pointer;
+  color:#fffbf0;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  transition:all 0.35s ease;
+  font-style:italic;
+  text-align:center;
+}
+.menu-card:hover{
+  transform:translateX(6px);
+}
+
+/* CARD COLORS */
+.oNama{background:#28568a;}
+.kreativa{background:#346bbf;}
+.peer{background:#4a7fd4;}
+.motivacija{background:#5f93e5;}
+.pitanja{background:#7aa8f2;}
+.dokumenti{background:#95c1ff;}
+.kontakt{background:#aec7ff;}
+.instagram{background:#82b3ff;}
+
+/* RIGHT CONTENT */
+.content{
+  flex:1;
+  padding:12px;
+  overflow-y:auto;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  border-radius:20px;
+}
+
+/* FEED FRAME */
+.feed-frame{
+  width:100%;
+  height:100%;
+  border:none;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* PANELS */
+.panel{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#fff9d6; 
+  transform:translateX(100%) scale(0.95);
+  transition:all 0.4s ease;
+  padding:20px;
+  overflow-y:auto;
+  border-top-left-radius:30px;
+  z-index:10;
+  font-style:italic;
+  font-family:'Nunito', sans-serif;
+  color:var(--text);
+}
+.panel.active{
+  transform:translateX(0) scale(1);
+}
+.back{
+  display:inline-block;
+  margin-bottom:12px;
+  cursor:pointer;
+  padding:8px 12px;
+  background:#4a7fd4;
+  color:#fff;
+  border-radius:12px;
+  font-weight:bold;
+  transition:0.3s;
+}
+.back:hover{
+  background:#28568a;
+}
+
+/* Watermark */
+.watermark{
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-weight:bold;
+  font-size:12px;
+  color:rgba(30,30,30,0.15);
+  white-space:nowrap;
+}
+
+/* Scrollbar za lijevi meni */
+.menu::-webkit-scrollbar {
+  width: 8px;
+}
+.menu::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+.menu::-webkit-scrollbar-thumb {
+  background: var(--menu-mid);
+  border-radius: 10px;
+}
+

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGURNI KLIK</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <img src="tnh.png" alt="Logo" id="adminLogo">
+  <div class="header-text">SIGURNI KLIK<span>UDRUŽENJE MLADI "THE NEW HOPE" ŽEPČE</span></div>
+</header>
+
+<div class="app">
+  <div class="frame">
+    <div class="menu">
+      <div class="menu-card oNama" onclick="openPanel('oNama')">ℹ️ O nama</div>
+      <div class="menu-card kreativa" onclick="openPanel('creative')">🎨 Kreativni kutak</div>
+      <div class="menu-card peer" onclick="openPanel('peer')">🤝 Vršnjačka pomoć</div>
+      <div class="menu-card motivacija" onclick="openPanel('motivacija')">💡 Motivacija</div>
+      <div class="menu-card pitanja" onclick="openPanel('pitanja')">❓ Pitanja</div>
+      <div class="menu-card dokumenti" onclick="openPanel('dokumenti')">📄 Dokumenti</div>
+      <div class="menu-card instagram" onclick="openPanel('instagram')">📸 Instagram</div>
+      <div class="menu-card kontakt" onclick="openPanel('kontakt')">☎️ Kontakt</div>
+    </div>
+    <div class="content">
+      <iframe class="feed-frame" src="https://dcm.ba/vijesti" title="DCM.ba feed"></iframe>
+    </div>
+  </div>
+</div>
+
+<div id="panelContainer"></div>
+
+<script>
+const panels = ['oNama','creative','peer','motivacija','pitanja','dokumenti','instagram','kontakt'];
+const panelContainer = document.getElementById('panelContainer');
+
+// Funkcija za otvaranje panel-a
+async function openPanel(panelId){
+  const res = await fetch(`/content/${panelId}`);
+  const data = await res.json();
+  const panelDiv = document.createElement('div');
+  panelDiv.classList.add('panel','active');
+  panelDiv.id = panelId+'Panel';
+  panelDiv.innerHTML = `<span class="back" onclick="closePanels()">← Nazad</span>
+    <h2>${panelId}</h2>
+    <p>${data.content}</p>
+    <div class="watermark">UDRUŽENJE MLADI "THE NEW HOPE" ŽEPČE</div>`;
+  panelContainer.innerHTML = '';
+  panelContainer.appendChild(panelDiv);
+}
+
+// Zatvaranje svih panela
+function closePanels(){
+  panelContainer.innerHTML = '';
+}
+
+// Admin login preko loga
+document.getElementById('adminLogo').addEventListener('click', async ()=>{
+  const pwd = prompt("Unesite admin šifru:");
+  if(pwd !== 'adminmladi987') return alert("Neispravna šifra!");
+  const panelChoice = prompt("Koju karticu želite urediti? (oNama, creative, peer, motivacija, pitanja, dokumenti, instagram, kontakt)");
+  if(!panels.includes(panelChoice)) return alert("Nevažeća kartica");
+  const newContent = prompt("Unesite novi tekst za karticu:");
+  await fetch(`/content/${panelChoice}`, {
+    method:'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ password:pwd, content:newContent })
+  });
+  alert("Sadržaj uspješno promijenjen!");
+});
+</script>
+
+</body>
+</html>
